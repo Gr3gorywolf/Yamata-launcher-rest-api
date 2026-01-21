@@ -4,16 +4,17 @@ import { ConsoleRom } from "./types/ConsoleRom";
 import FlexSearch from "flexsearch";
 
 const PORT = process.env.PORT ?? 8088;
+const CONSOLE_ROMS_PATH = process.env.CONSOLE_ROMS_PATH ?? "./data/console-sources";
 const searchIndex = new FlexSearch.Index({
   tokenize: "forward",
   cache: true,
   resolution: 9,
 });
 console.log("parsing files...");
-var files = readdirSync("./data/console-sources");
+var files = readdirSync(CONSOLE_ROMS_PATH);
 const romsBySlug: Map<string, ConsoleRom> = new Map();
 for(const file of files){
-    var fileContent = await Bun.file(`./data/console-sources/${file}`,{
+    var fileContent = await Bun.file(`${CONSOLE_ROMS_PATH}/${file}`,{
         endings:"native"
     }).json();
     for(const rom of fileContent.games as ConsoleRom[]){
